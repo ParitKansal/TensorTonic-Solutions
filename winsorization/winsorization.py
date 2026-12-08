@@ -7,7 +7,5 @@ def winsorize(values: list, lower_pct: float, upper_pct: float) -> list:
     
     lower_ = np.percentile(values, lower_pct)
     upper_ = np.percentile(values, upper_pct)
-    print(values)
-    print(lower_, upper_)
     
     return np.clip(values, lower_, upper_).tolist()
