@@ -1,5 +1,12 @@
 import numpy as np
 
+a=2.0
+b=-3.0
+c=10.0
+f=-2.0
+h=0.001
+
+
 def gradient_check_product_chain(
     a: float,
     b: float,
@@ -19,13 +26,13 @@ def gradient_check_product_chain(
     L = e*f
 
     def fun(a_, b_, c_, f_):
-      return np.array((a_*b_+c_)*f_, dtype=np.float64)
+      return (a_*b_+c_)*f_
     first = L
-    second = np.array([b*f, a*f, f, a*b+c], dtype=np.float64)
+    second = np.array([b*f, a*f, f, a*b+c])
     third = np.array([(fun(a+h,b,c,f)-fun(a,b,c,f))/h,
                     (fun(a,b+h,c,f)-fun(a,b,c,f))/h,
                     (fun(a,b,c+h,f)-fun(a,b,c,f))/h,
                     (fun(a,b,c,f+h)-fun(a,b,c,f))/h
-                    ], dtype=np.float64)
-    forth = np.max(np.abs(third-second, dtype=np.float64))
+                    ])
+    forth = np.max(np.abs(third-second))
     return tuple([float(first), second.tolist(), third.tolist(), float(forth)])
