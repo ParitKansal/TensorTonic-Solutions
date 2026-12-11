@@ -1,13 +1,15 @@
 import numpy as np
 
-def linear_regression(X, y, lr, epochs):
+def linear_regression_from_scratch(X: list, y: list, lr: float, epochs: int) -> tuple:
     """
-    Returns: tuple (weights, bias)
+    Returns the fitted weight list and bias.
     """
-    X = np.array(X)
-    X = np.hstack((np.ones((X.shape[0], 1)), X))
-    Y = np.array(y)[:, None]
-    W = np.zeros((X.shape[1], 1), dtype = "float64")
-    for epoch in range(epochs):
-        W = W - (lr/X.shape[0])*(-2*X.T@Y+2*X.T@X@W)
-    return (np.round(np.reshape(W[1:], shape=(-1)), 4), np.round(W[0][0], 4))
+    X = np.array(X, dtype=np.float64)
+    y = np.array(y, dtype=np.float64)
+    w = np.array(len(X[0])*[0.0], dtype=np.float64)
+    b = np.array(0.0, dtype=np.float64)
+    for x in range(epochs):
+      e = np.dot(X, w)+ b - y
+      w = w - lr*(2/len(X))*np.dot(X.T, e)
+      b = b - lr*(2/len(X))*np.sum(e)
+    return (w, b)
